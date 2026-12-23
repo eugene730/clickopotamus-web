@@ -8,9 +8,10 @@
   function $(s) { return document.querySelector(s); }
 
   var FREE_LEADS = 50, FREE_PRO = 3;
-  state.usage = state.usage || {};
-  ['leads', 'pro', 'images'].forEach(function (k) { state.usage[k] = Number(state.usage[k]) || 0; });
-  state.agent = state.agent || 'auto';
+  state.usage = state.usage && typeof state.usage === 'object' ? state.usage : {};
+  ['leads', 'pro', 'images'].forEach(function (k) { state.usage[k] = Math.max(0, Number(state.usage[k]) || 0); });
+  state.agent = typeof state.agent === 'string' ? state.agent : 'auto';
+  if (state.user && (typeof state.user !== 'object' || typeof state.user.name !== 'string' || typeof state.user.email !== 'string')) { state.user = null; state.session = false; }
 
   // ---------- sign-in (asked for only when needed: using the AI, exporting, sending a request) ----------
   var pending = null;

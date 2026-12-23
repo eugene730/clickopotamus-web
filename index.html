@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://openrouter.ai https://plan.tensorpass.app ws://127.0.0.1:47760 ws://127.0.0.1:47761 ws://127.0.0.1:47762 ws://127.0.0.1:47763 ws://127.0.0.1:47764 ws://127.0.0.1:47765 ws://127.0.0.1:47766 ws://127.0.0.1:47767 ws://127.0.0.1:47768 ws://127.0.0.1:47769; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clickopotamus</title>
 <meta name="claude:search" content="Clickopotamus is a simple workspace for small businesses: type a task into an AI box to draft messages, summarise text, find leads or set up automations. A navy sidebar lists Ask AI, Find leads, Automations, My week and Apps, with a Talk to us button. Navy, blue and white, clean and flat. Similar to an AI assistant plus a no-code automation builder.">
@@ -15,6 +17,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></symbol>
   <symbol id="i-leads" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+  <symbol id="i-cust" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c1.8.9 3 2.9 3 5.5"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><path d="M4 7h10M4 17h6"/><circle cx="17" cy="7" r="3"/><circle cx="13" cy="17" r="3"/><path d="M16 17h4"/></symbol>
   <symbol id="i-week" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
   <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
@@ -28,6 +31,7 @@
   </a>
   <nav class="nav" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="home" aria-selected="true"><svg><use href="#i-ai"/></svg>Ask AI</button>
+    <button role="tab" data-tab="finder" aria-selected="false"><svg><use href="#i-cust"/></svg>Find customers</button>
     <button role="tab" data-tab="leads" aria-selected="false"><svg><use href="#i-leads"/></svg>Find leads</button>
     <button role="tab" data-tab="studio" aria-selected="false"><svg><use href="#i-auto"/></svg>Automations</button>
     <button role="tab" data-tab="analyze" aria-selected="false"><svg><use href="#i-week"/></svg>My week</button>
@@ -69,6 +73,23 @@
     </form>
     <div class="starters" id="chatSuggest"></div>
     <p class="note">Demo: replies use built-in templates. No AI model is connected yet.</p>
+  </section>
+
+  <!-- FIND CUSTOMERS -->
+  <section id="finder" class="panel" role="tabpanel" hidden>
+    <h1>Find your best customers</h1>
+    <p class="sub">Paste text from your website. See who to sell to, what to say and where to find them.</p>
+    <div class="card">
+      <div class="search-row cf-row">
+        <label class="field"><span>Your website (optional)</span><input id="cfUrl" type="url" inputmode="url" maxlength="200" placeholder="yourbusiness.com" autocomplete="url"></label>
+        <label class="field"><span>Area you serve (optional)</span><input id="cfArea" type="text" maxlength="80" placeholder="e.g. London, ON"></label>
+      </div>
+      <label class="field"><span>Text from your homepage or services page</span><textarea id="cfText" rows="6" maxlength="8000" placeholder="Copy and paste what your website says you do, or describe what you sell and who buys it."></textarea></label>
+      <p class="hint err" id="cfErr" role="alert"></p>
+      <div class="row gap wrap-row"><button class="btn primary" id="cfRun">Find my customers</button><button class="btn ghost" id="cfSample">Try an example</button></div>
+    </div>
+    <div id="cfOut" hidden></div>
+    <p class="note">Runs on this device. Nothing you paste is uploaded. Suggests types of customers and searches, not named businesses.</p>
   </section>
 
   <!-- FIND LEADS -->
@@ -261,5 +282,6 @@
 <script src="js/account.js"></script>
 <script src="js/live-ai.js"></script>
 <script src="js/more.js"></script>
+<script src="js/finder.js"></script>
 </body>
 </html>

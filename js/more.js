@@ -83,7 +83,7 @@
   function exportCsv() {
     if (!lastLeads.length) return;
     if (C.account && !C.account.require('export your leads', exportCsv)) return;
-    var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+    var q = function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };   // no spreadsheet formulas
     var csv = ['business,city,published_email,published_phone,source,signal'].concat(lastLeads.map(function (r) {
       return [r.name, r.city, r.email, r.phone, r.source, r.signal].map(q).join(',');
     })).join('\n');

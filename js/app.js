@@ -50,10 +50,14 @@
   window.addEventListener('pagehide', function () { if (saveTimer) flush(); });
 
   var state = load();
-  state.autos = state.autos || [];
-  state.activity = state.activity || '';
-  state.analysis = state.analysis || null;
-  state.contact = state.contact || {};
+  // saved data may be old, corrupt or edited by hand: keep only the shapes the app expects
+  function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : null; }
+  if (!obj(state)) state = {};
+  state.autos = Array.isArray(state.autos) ? state.autos.filter(function (a) { return obj(a) && Array.isArray(a.steps); }) : [];
+  state.activity = typeof state.activity === 'string' ? state.activity : '';
+  state.analysis = obj(state.analysis) && Array.isArray(state.analysis.top) ? state.analysis : null;
+  state.contact = obj(state.contact) || {};
+  ['name', 'biz', 'need'].forEach(function (k) { if (state.contact[k] != null && typeof state.contact[k] !== 'string') delete state.contact[k]; });
 
   // ---------- sample data ----------
   function sampleActivity() {
@@ -242,7 +246,7 @@
   }
 
   // ---------- tabs (plain #names that differ from element ids, so the page never jumps) ----------
-  var HASH = { home: 'ask', leads: 'find-leads', studio: 'automations', analyze: 'my-week', store: 'apps', build: 'talk-to-us' };
+  var HASH = { home: 'ask', finder: 'find-customers', leads: 'find-leads', studio: 'automations', analyze: 'my-week', store: 'apps', build: 'talk-to-us' };
   function tabFromHash() {
     var h = (location.hash || '').replace(/^#\/?/, '');
     for (var k in HASH) if (HASH[k] === h || k === h) return k;

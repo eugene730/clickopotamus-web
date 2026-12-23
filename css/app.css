@@ -166,6 +166,26 @@ details.paste textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-si
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));max-width:calc(100% - 32px);text-align:center;transform:translateX(-50%);background:var(--navy);color:var(--white);padding:12px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .toast.show{opacity:1}
 
+/* find customers */
+.cf-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:14px}
+#cfOut h2{margin:28px 0 12px}
+#cfOut .stat b{font-size:20px;overflow-wrap:anywhere}
+.cf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cf-seg{position:relative;display:flex;flex-direction:column;gap:8px}
+.cf-seg h3{margin:0;padding-right:36px;color:var(--navy);font-size:17px}
+.cf-seg p{margin:0;font-size:15px}
+.cf-seg q{font-style:italic}
+.cf-num{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.cf-actions{margin-top:auto;padding-top:6px}
+.cf-checks{list-style:none;margin:0;padding:8px 20px}
+.cf-checks li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.cf-checks li:first-child{border-top:0}
+.cf-mark{flex:0 0 22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cf-checks .ok .cf-mark{background:var(--sky);color:var(--blue)}
+.cf-checks .fix .cf-mark{background:var(--navy);color:var(--white)}
+#cfOut .cta-inline{margin-top:20px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--sky)}
+@media (max-width:1100px){.cf-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.cf-row{grid-template-columns:1fr}}
 @media (max-width:900px){
   .side{transform:translateX(-100%);transition:transform .2s ease}
   body.menu-open .side{transform:none;box-shadow:4px 0 24px rgba(0,0,0,.25)}
