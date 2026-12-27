@@ -246,11 +246,11 @@
   }
 
   // ---------- tabs (plain #names that differ from element ids, so the page never jumps) ----------
-  var HASH = { home: 'ask', finder: 'find-customers', leads: 'find-leads', studio: 'automations', analyze: 'my-week', store: 'apps', build: 'talk-to-us' };
+  var HASH = { scan: 'check', home: 'ask', finder: 'find-customers', leads: 'find-leads', studio: 'automations', analyze: 'my-week', store: 'apps', build: 'talk-to-us' };
   function tabFromHash() {
     var h = (location.hash || '').replace(/^#\/?/, '');
     for (var k in HASH) if (HASH[k] === h || k === h) return k;
-    return 'home';
+    return 'scan';
   }
   // in-page confirm (browser confirm() is blocked in some frames)
   function ask(text, yes, then) {
@@ -554,7 +554,7 @@
     back: function () {   // Android back button: return to Home before leaving the app
       if (document.body.classList.contains('menu-open')) { document.body.classList.remove('menu-open'); return true; }
       var open = $all('.panel').filter(function (p) { return !p.hidden; })[0];
-      if (open && open.id !== 'home') { showTab('home'); return true; }
+      if (open && open.id !== 'scan') { showTab('scan'); return true; }
       return false;
     } };
 })();

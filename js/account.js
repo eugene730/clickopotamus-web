@@ -119,8 +119,10 @@
     var live = C.liveAi && C.liveAi.available;
     if (state.agent === 'live' && C.liveAi && !live) state.agent = 'auto';   // live-ai.js loads after this file
     if (C.liveAi) C.liveAi.show(state.agent === 'live' && signedIn());
+    var MAIN = ['live', 'auto', 'writer'], showAll = !!renderAgents.all || MAIN.indexOf(state.agent) < 0;
     AGENTS.forEach(function (a) {
       if (a.live && !live) return;
+      if (!showAll && MAIN.indexOf(a.id) < 0) return;
       box.appendChild(el('button', { type: 'button', class: 'agent' + (state.agent === a.id ? ' on' : ''), title: a.desc, 'aria-pressed': String(state.agent === a.id),
         onclick: function () {
           if (a.live && !require('use Live AI', function () { state.agent = 'live'; C.save(); renderAgents(); })) return;
@@ -129,6 +131,7 @@
         } },
         [a.name, a.pro ? el('small', { text: 'Pro' }) : null, a.live ? el('small', { class: 'live-tag', text: 'Beta' }) : null]));
     });
+    if (!showAll) box.appendChild(el('button', { type: 'button', class: 'agent more-agents', 'aria-expanded': 'false', text: 'More agents', onclick: function () { renderAgents.all = true; renderAgents(); } }));
     $('#chatIn').placeholder = placeholder(state.agent);
   }
   function placeholder(id) {

@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://openrouter.ai https://plan.tensorpass.app ws://127.0.0.1:47760 ws://127.0.0.1:47761 ws://127.0.0.1:47762 ws://127.0.0.1:47763 ws://127.0.0.1:47764 ws://127.0.0.1:47765 ws://127.0.0.1:47766 ws://127.0.0.1:47767 ws://127.0.0.1:47768 ws://127.0.0.1:47769; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://openrouter.ai https://plan.tensorpass.app ws://127.0.0.1:47760 ws://127.0.0.1:47761 ws://127.0.0.1:47762 ws://127.0.0.1:47763 ws://127.0.0.1:47764 ws://127.0.0.1:47765 ws://127.0.0.1:47766 ws://127.0.0.1:47767 ws://127.0.0.1:47768 ws://127.0.0.1:47769; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clickopotamus</title>
 <meta name="claude:search" content="Clickopotamus is a simple workspace for small businesses: type a task into an AI box to draft messages, summarise text, find leads or set up automations. A navy sidebar lists Ask AI, Find leads, Automations, My week and Apps, with a Talk to us button. Navy, blue and white, clean and flat. Similar to an AI assistant plus a no-code automation builder.">
-<meta name="description" content="Paste your website text to find your best customers. Clickopotamus also drafts messages, finds leads and plans simple automations. Free, by Minds On Fire.">
+<meta name="description" content="Check your website free and see where customers slip away, with a fix for each. Paste your website text to find your best customers. Clickopotamus also drafts messages, finds leads and plans simple automations. Free, by Minds On Fire.">
 <meta name="theme-color" content="#13315C">
 <link rel="canonical" href="https://eugene730.github.io/clickopotamus-web/">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
@@ -21,12 +21,15 @@
 <meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="The Clickopotamus home screen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l5-5"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></symbol>
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></symbol>
   <symbol id="i-leads" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
   <symbol id="i-cust" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c1.8.9 3 2.9 3 5.5"/></symbol>
@@ -37,12 +40,13 @@
 
 <div class="app">
 <aside class="side" id="side">
-  <a class="brand" href="#/home" data-tab="home">
+  <a class="brand" href="#check" data-tab="scan">
     <img src="assets/logo-white.png" alt="" width="30" height="30">
     <span>Clickopotamus</span>
   </a>
   <nav class="nav" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="home" aria-selected="true"><svg><use href="#i-ai"/></svg>Ask AI</button>
+    <button role="tab" data-tab="scan" aria-selected="true"><svg><use href="#i-scan"/></svg>Check my website</button>
+    <button role="tab" data-tab="home" aria-selected="false"><svg><use href="#i-ai"/></svg>Ask AI</button>
     <button role="tab" data-tab="finder" aria-selected="false"><svg><use href="#i-cust"/></svg>Find customers</button>
     <button role="tab" data-tab="leads" aria-selected="false"><svg><use href="#i-leads"/></svg>Find leads</button>
     <button role="tab" data-tab="studio" aria-selected="false"><svg><use href="#i-auto"/></svg>Automations</button>
@@ -64,13 +68,48 @@
 <div class="main-col">
 <header class="mbar">
   <button class="menu" id="menuBtn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><span></span><span></span><span></span></button>
-  <img src="assets/logo-white.png" alt="" width="24" height="24"><b>Clickopotamus</b>
+  <img src="assets/logo-white.png" alt="" width="28" height="28"><b>Clickopotamus</b>
+  <button class="read-aloud mbar-read" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-speak"/></svg><span>Read aloud</span></button>
 </header>
 
 <main class="content">
 
+  <!-- CHECK MY WEBSITE (front door) -->
+  <section id="scan" class="panel scan" role="tabpanel">
+    <div id="scanStart">
+      <div class="scan-top"><button class="read-aloud side-read" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-speak"/></svg><span>Read aloud</span></button></div>
+      <div class="hippo-hero" aria-hidden="true"><img src="assets/logo.png" alt="" width="96" height="96"></div>
+      <h1 class="hero-h">Win more of the right jobs.</h1>
+      <p class="sub">See where customers slip away from your website, with a fix for each. Free, about a minute.</p>
+      <label class="field"><span>Your website</span>
+        <input id="scanUrl" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="yourbusiness.com"></label>
+      <p class="hint err" id="scanErr" role="alert"></p>
+      <button class="btn primary block big" id="scanGo" type="button"><svg aria-hidden="true"><use href="#i-scan"/></svg>Check my website</button>
+      <p class="hint center small-print">Only your website address goes to Google's free speed check. Your answers stay on this device.</p>
+      <details class="other-ways">
+        <summary>Other ways to start</summary>
+        <div class="ways">
+          <button type="button" class="way" id="scanSample">See a sample result</button>
+          <button type="button" class="way" data-tab="home">Ask AI to write or summarise</button>
+          <button type="button" class="way" data-tab="finder">Find your best customers</button>
+          <button type="button" class="way" data-tab="leads">Find leads</button>
+          <button type="button" class="way" data-tab="analyze">See where your week goes</button>
+        </div>
+      </details>
+    </div>
+    <div id="scanQ" hidden>
+      <div class="progress" aria-hidden="true"><div class="bar" id="scanBar"></div></div>
+      <p class="hint" id="scanStep" aria-live="polite"></p>
+      <div id="scanQBody"></div>
+      <button class="linkbtn back" id="scanBack" type="button">Back</button>
+    </div>
+    <div id="scanResult" hidden>
+      <div id="scanOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ASK AI -->
-  <section id="home" class="panel ai-home" role="tabpanel">
+  <section id="home" class="panel ai-home" role="tabpanel" hidden>
     <div class="ai-hero">
       <img src="assets/logo.png" alt="" width="56" height="56">
       <h1>How can I help?</h1>
@@ -82,6 +121,7 @@
     <form class="composer" id="chatForm">
       <label for="chatIn" class="sr">Your task</label>
       <textarea id="chatIn" rows="2" maxlength="4000" placeholder="e.g. Write a follow-up for a quote I sent last week"></textarea>
+      <button class="mic" type="button" data-for="chatIn" aria-label="Speak instead of typing"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
       <button class="send" type="submit" aria-label="Run">Run</button>
     </form>
     <div class="starters" id="chatSuggest"></div>
@@ -294,5 +334,6 @@
 <script src="js/live-ai.js"></script>
 <script src="js/more.js"></script>
 <script src="js/finder.js"></script>
+<script src="js/scan.js"></script>
 </body>
 </html>
