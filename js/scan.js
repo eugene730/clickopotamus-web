@@ -158,7 +158,7 @@
   function renderResult(reveal) {
     var f = findings(), box = $('#scanOut'); box.innerHTML = '';
     var big = el('div', { class: 'peak' + (reveal ? ' reveal' : '') }, [
-      el('img', { src: 'assets/logo.png', alt: '', width: '84', height: '84', class: 'peak-hippo' }),
+      el('img', { src: 'assets/logo.png?v=3', alt: '', width: '84', height: '84', class: 'peak-hippo' }),
       el('div', { class: 'peak-num', text: String(f.length) }),
       el('div', { class: 'peak-label', text: f.length === 1 ? 'open door found' : 'open doors found' }),
       el('p', { class: 'sub', text: f.length ? 'Places where customers may slip away from ' + host(S.url) + '. Start with the top one.' : 'No open doors found for ' + host(S.url) + '. Nice work.' })

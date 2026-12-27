@@ -22,7 +22,7 @@
     if (a.tab) actions.push(el('button', { class: 'btn ghost sm', 'data-tab': a.tab, text: 'Try it' }));
     actions.push(el('button', { class: 'btn primary sm', text: 'Request access', onclick: function () { request(a); } }));
     return el('div', { class: 'app-card' }, [
-      el('div', { class: 'app-head' }, [el('img', { src: 'assets/logo.png', alt: '', width: '28', height: '28' }), el('div', null, [el('b', { text: a.name }), el('small', { text: a.who })])]),
+      el('div', { class: 'app-head' }, [el('img', { src: 'assets/logo.png?v=3', alt: '', width: '28', height: '28' }), el('div', null, [el('b', { text: a.name }), el('small', { text: a.who })])]),
       el('p', { text: a.desc }),
       el('div', { class: 'price', text: 'Price set by Minds On Fire' }),
       el('div', { class: 'row gap wrap-row' }, actions)
